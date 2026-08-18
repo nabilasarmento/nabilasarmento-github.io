@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Briefing inicial · Monique Estética</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --plum:#6B3A52;
+    --rose:#C9A0A9;
+    --sand:#F6EFEA;
+    --ink:#2E2A2C;
+    --grey:#7A7176;
+    --line:#E4D8D2;
+    --paper:#FCFAF8;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:'Jost',system-ui,sans-serif;font-weight:400;
+    font-size:16px;line-height:1.5;
+  }
+
+  /* ---- trilha de progresso (elemento-assinatura) ---- */
+  .rail{position:sticky;top:0;z-index:20;background:var(--paper);
+    border-bottom:1px solid var(--line)}
+  .rail-bar{height:3px;background:var(--line)}
+  .rail-fill{height:3px;width:0%;background:var(--plum);transition:width .35s ease}
+  .rail-meta{display:flex;justify-content:space-between;align-items:baseline;
+    padding:9px 20px 10px;font-size:11px;letter-spacing:.09em;text-transform:uppercase;
+    color:var(--grey);font-weight:500}
+  .rail-meta b{color:var(--plum);font-weight:600}
+
+  .wrap{max-width:620px;margin:0 auto;padding:0 20px 64px}
+
+  header{padding:36px 0 26px}
+  .eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--rose);font-weight:600;margin:0 0 10px}
+  h1{font-family:'Bodoni Moda',Georgia,serif;font-weight:400;
+    font-size:40px;line-height:1.05;margin:0 0 14px;color:var(--plum)}
+  header p{margin:0;color:var(--grey);font-size:15px;max-width:44ch}
+
+  section{border-top:1px solid var(--line);padding:26px 0 4px}
+  h2{font-family:'Bodoni Moda',Georgia,serif;font-weight:400;font-size:23px;
+    margin:0 0 4px;color:var(--plum);display:flex;gap:12px;align-items:baseline}
+  h2 .num{font-family:'Jost',sans-serif;font-size:11px;font-weight:600;
+    letter-spacing:.1em;color:var(--rose);flex:0 0 auto;padding-top:4px}
+  .hint{margin:6px 0 18px;color:var(--grey);font-size:14px}
+  .note{margin:14px 0 0;color:var(--grey);font-size:13px;
+    border-left:2px solid var(--rose);padding:2px 0 2px 12px}
+
+  /* ---- campos ---- */
+  label.field{display:block;margin:0 0 18px}
+  label.field .q{display:block;font-size:15px;font-weight:500;margin-bottom:2px}
+  label.field .sub{display:block;font-size:13px;color:var(--grey);margin-bottom:7px}
+  input[type=text],input[type=tel],textarea{
+    width:100%;font-family:inherit;font-size:16px;color:var(--ink);
+    background:#fff;border:1px solid var(--line);border-radius:2px;
+    padding:11px 12px;transition:border-color .18s,box-shadow .18s}
+  textarea{min-height:78px;resize:vertical;line-height:1.45}
+  input:focus,textarea:focus{outline:none;border-color:var(--plum);
+    box-shadow:0 0 0 3px rgba(107,58,82,.12)}
+
+  /* ---- caixas de marcar ---- */
+  .check{display:flex;gap:12px;align-items:flex-start;padding:11px 12px;
+    background:#fff;border:1px solid var(--line);border-radius:2px;
+    margin-bottom:8px;cursor:pointer;transition:border-color .18s,background .18s}
+  .check:has(input:checked){border-color:var(--plum);background:var(--sand)}
+  .check input{appearance:none;-webkit-appearance:none;margin:3px 0 0;flex:0 0 auto;
+    width:17px;height:17px;border:1.5px solid var(--grey);border-radius:2px;
+    background:#fff;cursor:pointer;position:relative}
+  .check input:checked{background:var(--plum);border-color:var(--plum)}
+  .check input:checked::after{content:"";position:absolute;left:4.5px;top:1px;
+    width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;
+    transform:rotate(42deg)}
+  .check input:focus-visible{outline:2px solid var(--plum);outline-offset:2px}
+  .check span{font-size:15px}
+  .check span em{font-style:normal;font-weight:600;color:var(--plum)}
+
+  /* ---- tabela de procedimentos ---- */
+  .proc{display:grid;grid-template-columns:1fr 92px;gap:8px;margin-bottom:8px}
+  .proc .sell{grid-column:1/-1;display:flex;gap:10px;align-items:center;
+    font-size:13.5px;color:var(--grey);padding:0 0 6px 2px;cursor:pointer}
+  .proc .sell input{appearance:none;-webkit-appearance:none;width:16px;height:16px;
+    border:1.5px solid var(--grey);border-radius:2px;background:#fff;
+    position:relative;cursor:pointer;flex:0 0 auto}
+  .proc .sell input:checked{background:var(--rose);border-color:var(--rose)}
+  .proc .sell input:checked::after{content:"";position:absolute;left:4px;top:.5px;
+    width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;
+    transform:rotate(42deg)}
+  .proc-block{border-bottom:1px dashed var(--line);padding-bottom:10px;margin-bottom:14px}
+  .proc-block:last-of-type{border-bottom:none}
+  .addrow{font-family:inherit;font-size:14px;font-weight:500;color:var(--plum);
+    background:none;border:1px dashed var(--rose);border-radius:2px;
+    padding:9px 14px;cursor:pointer;width:100%}
+  .addrow:hover{background:var(--sand)}
+
+  /* ---- escolha única ---- */
+  .radio{display:flex;gap:12px;align-items:flex-start;padding:11px 12px;
+    background:#fff;border:1px solid var(--line);border-radius:2px;
+    margin-bottom:8px;cursor:pointer}
+  .radio:has(input:checked){border-color:var(--plum);background:var(--sand)}
+  .radio input{appearance:none;-webkit-appearance:none;margin:2px 0 0;flex:0 0 auto;
+    width:17px;height:17px;border:1.5px solid var(--grey);border-radius:50%;
+    background:#fff;cursor:pointer;position:relative}
+  .radio input:checked{border-color:var(--plum);border-width:5px}
+  .radio span{font-size:15px}
+
+  /* ---- envio ---- */
+  .send{border-top:1px solid var(--line);margin-top:30px;padding-top:26px}
+  .btn{display:block;width:100%;font-family:inherit;font-size:16px;font-weight:500;
+    padding:15px 18px;border-radius:2px;border:1px solid var(--plum);cursor:pointer;
+    transition:opacity .18s}
+  .btn-primary{background:var(--plum);color:#fff;margin-bottom:10px}
+  .btn-ghost{background:transparent;color:var(--plum)}
+  .btn:hover{opacity:.88}
+  .btn:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+  .status{margin:12px 0 0;font-size:14px;color:var(--plum);min-height:20px}
+  .preview{margin-top:18px;background:var(--sand);border:1px solid var(--line);
+    border-radius:2px;padding:14px;font-size:13px;white-space:pre-wrap;
+    line-height:1.55;color:var(--ink);display:none}
+  .preview.on{display:block}
+  footer{margin-top:34px;font-size:12.5px;color:var(--grey);text-align:center}
+
+  @media (max-width:420px){
+    h1{font-size:32px}
+    h2{font-size:20px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important}
+  }
+</style>
+</head>
+<body>
+
+<div class="rail">
+  <div class="rail-bar"><div class="rail-fill" id="fill"></div></div>
+  <div class="rail-meta"><span>Briefing inicial</span><span><b id="pct">0%</b> preenchido</span></div>
+</div>
+
+<div class="wrap">
+
+<header>
+  <p class="eyebrow">Monique Estética</p>
+  <h1>Antes de começarmos</h1>
+  <p>Isto reúne tudo o que preciso saber para montar o primeiro mês de conteúdo. Responda com calma — e no fim toque em enviar.</p>
+</header>
+
+<!-- 1 -->
+<section>
+  <h2><span class="num">01</span> Acesso ao perfil</h2>
+  <p class="hint">Marque conforme for fazendo. Se travar em algum passo, me chame.</p>
+  <label class="check"><input type="checkbox" data-c="Conta configurada como Comercial"><span>Conta do Instagram configurada como <em>Comercial</em> — em Configurações › Tipo de conta</span></label>
+  <label class="check"><input type="checkbox" data-c="E-mail adicionado no Business Suite"><span>Meu e-mail adicionado no Meta Business Suite › Configurações › Pessoas. <em>Não preciso da sua senha.</em></span></label>
+  <label class="check"><input type="checkbox" data-c="Verificação em duas etapas ativada"><span>Verificação em duas etapas ativada na sua conta, no seu celular</span></label>
+  <p class="note">A senha continua só com você. O acesso pelo Business Suite me deixa publicar e ver os relatórios, e você pode remover quando quiser.</p>
+</section>
+
+<!-- 2 -->
+<section>
+  <h2><span class="num">02</span> O que você faz hoje</h2>
+  <p class="hint">Liste seus procedimentos. A última linha de cada um é a mais importante: marque os que você <strong>gostaria</strong> de vender mais, mesmo que hoje sejam os menos procurados.</p>
+  <div id="procs"></div>
+  <button type="button" class="addrow" id="addproc">+ adicionar procedimento</button>
+</section>
+
+<!-- 3 -->
+<section>
+  <h2><span class="num">03</span> Operação e agenda</h2>
+  <div id="ops"></div>
+</section>
+
+<!-- 4 -->
+<section>
+  <h2><span class="num">04</span> Material para enviar</h2>
+  <p class="hint">Pode mandar tudo por WhatsApp, sem edição nenhuma. Vídeo gravado no celular serve.</p>
+  <label class="check"><input type="checkbox" data-c="Antes e depois"><span>Fotos e vídeos de <em>antes e depois</em> que você já tenha no celular</span></label>
+  <label class="check"><input type="checkbox" data-c="Prints de elogios"><span>Prints de elogios de clientes no WhatsApp ou no direct</span></label>
+  <label class="check"><input type="checkbox" data-c="Diplomas e certificações"><span>Diplomas, cursos e certificações</span></label>
+  <label class="check"><input type="checkbox" data-c="Foto de rosto"><span>Uma foto sua de rosto, com boa iluminação</span></label>
+</section>
+
+<!-- 5 -->
+<section>
+  <h2><span class="num">05</span> Imagem e curadoria</h2>
+  <label class="check"><input type="checkbox" data-c="Autorização de uso de imagem das clientes"><span>Autorização de uso de imagem das clientes que já aparecem nos posts publicados</span></label>
+  <label class="check"><input type="checkbox" data-c="CPF ou CNPJ enviado"><span>CPF ou CNPJ, para o aceite da proposta</span></label>
+  <label class="field" style="margin-top:16px">
+    <span class="q">Quais publicações antigas você não quer que sejam arquivadas, em nenhuma hipótese?</span>
+    <span class="sub">Pode descrever com as próprias palavras — "a foto do curso", "o post do aniversário do estúdio".</span>
+    <textarea data-t="Posts que não podem ser arquivados"></textarea>
+  </label>
+  <p class="note">Antes de qualquer mudança no perfil, você recebe a lista completa do que sugiro arquivar e aprova item por item. Arquivar é reversível: o post sai do perfil, mas nada é excluído.</p>
+</section>
+
+<!-- 6 -->
+<section>
+  <h2><span class="num">06</span> Identidade e preferências</h2>
+  <label class="field">
+    <span class="q">Dois ou três perfis de estética que você admira</span>
+    <span class="sub">E o que você gosta em cada um.</span>
+    <textarea data-t="Perfis que admira"></textarea>
+  </label>
+  <label class="field">
+    <span class="q">Alguma cor, estilo ou palavra que você não quer associada à sua marca</span>
+    <textarea data-t="O que evitar na marca"></textarea>
+  </label>
+  <p class="q" style="font-weight:500;margin:22px 0 8px">Nos Reels, você prefere:</p>
+  <label class="radio"><input type="radio" name="reels" data-r="aparecer falando na câmera"><span>Aparecer falando na câmera</span></label>
+  <label class="radio"><input type="radio" name="reels" data-r="aparecer, mas sem falar"><span>Aparecer, mas sem falar</span></label>
+  <label class="radio"><input type="radio" name="reels" data-r="só as mãos e o procedimento, com narração ou legenda"><span>Só as mãos e o procedimento, com narração ou legenda</span></label>
+  <p class="note">Não existe resposta errada. Perfis de estética funcionam bem nas três — o que muda é a forma de gravar.</p>
+</section>
+
+<!-- envio -->
+<div class="send">
+  <label class="field">
+    <span class="q">Seu nome</span>
+    <input type="text" id="quem" placeholder="Monique Elen">
+  </label>
+  <button type="button" class="btn btn-primary" id="wa">Enviar respostas pelo WhatsApp</button>
+  <button type="button" class="btn btn-ghost" id="copy">Copiar respostas</button>
+  <p class="status" id="status"></p>
+  <div class="preview" id="preview"></div>
+  <footer>Suas respostas não são salvas em nenhum servidor. Elas só saem daqui quando você toca em enviar.</footer>
+</div>
+
+</div>
+
+<script>
+/* ============================================================
+   TROQUE PELO SEU NÚMERO, com 55 e DDD, só dígitos.
+   Exemplo: 5511987654321
+   ============================================================ */
+const MEU_WHATSAPP = "5547999082515";
+
+const OPERACAO = [
+  ["Endereço do estúdio", "Ou escreva “atendo a domicílio”."],
+  ["Dias e horários de atendimento", ""],
+  ["WhatsApp que recebe agendamento", ""],
+  ["Como a cliente agenda hoje", "Direct, WhatsApp, link, telefone."],
+  ["Quantos atendimentos você faz por semana hoje", ""],
+  ["Quantos você conseguiria atender sem se sobrecarregar", "Essa resposta define toda a estratégia."],
+  ["Ticket médio", "Quanto a cliente costuma gastar por visita."],
+  ["De onde vêm suas clientes atuais", "Indicação, Instagram, vizinhança, outro."]
+];
+
+const opsEl = document.getElementById("ops");
+OPERACAO.forEach(([q, sub]) => {
+  const l = document.createElement("label");
+  l.className = "field";
+  l.innerHTML = '<span class="q"></span>' + (sub ? '<span class="sub"></span>' : '') +
+                '<input type="text">';
+  l.querySelector(".q").textContent = q;
+  if (sub) l.querySelector(".sub").textContent = sub;
+  l.querySelector("input").dataset.t = q;
+  opsEl.appendChild(l);
+});
+
+const procsEl = document.getElementById("procs");
+function addProc() {
+  const d = document.createElement("div");
+  d.className = "proc-block";
+  d.innerHTML =
+    '<div class="proc">' +
+      '<input type="text" class="pnome" placeholder="Procedimento">' +
+      '<input type="text" class="ppreco" placeholder="R$">' +
+      '<label class="sell"><input type="checkbox" class="pvender"><span>quero vender mais este</span></label>' +
+    '</div>';
+  procsEl.appendChild(d);
+  bind(d);
+  atualiza();
+}
+document.getElementById("addproc").addEventListener("click", () => {
+  addProc();
+  procsEl.lastElementChild.querySelector(".pnome").focus();
+});
+for (let i = 0; i < 3; i++) addProc();
+
+/* ---- progresso ---- */
+function atualiza() {
+  const alvos = [...document.querySelectorAll('[data-c],[data-t],.pnome')];
+  const feitos = alvos.filter(el =>
+    el.type === "checkbox" ? el.checked : el.value.trim() !== ""
+  ).length;
+  const radio = document.querySelector('input[name=reels]:checked') ? 1 : 0;
+  const total = alvos.length + 1;
+  const pct = Math.round(((feitos + radio) / total) * 100);
+  document.getElementById("fill").style.width = pct + "%";
+  document.getElementById("pct").textContent = pct + "%";
+}
+function bind(scope) {
+  scope.querySelectorAll("input,textarea").forEach(el => {
+    el.addEventListener("input", atualiza);
+    el.addEventListener("change", atualiza);
+  });
+}
+bind(document);
+atualiza();
+
+/* ---- montagem do texto ---- */
+function montar() {
+  const L = [];
+  const quem = document.getElementById("quem").value.trim();
+  L.push("BRIEFING INICIAL — INSTAGRAM");
+  if (quem) L.push("Preenchido por: " + quem);
+  L.push("Data: " + new Date().toLocaleDateString("pt-BR"));
+
+  const marcados = [...document.querySelectorAll("[data-c]")]
+    .filter(c => c.checked).map(c => c.dataset.c);
+  L.push("", "— JÁ RESOLVIDO —");
+  L.push(marcados.length ? marcados.map(m => "• " + m).join("\n") : "(nada marcado ainda)");
+
+  const procs = [...document.querySelectorAll(".proc-block")].map(b => {
+    const n = b.querySelector(".pnome").value.trim();
+    if (!n) return null;
+    const p = b.querySelector(".ppreco").value.trim();
+    const v = b.querySelector(".pvender").checked;
+    return "• " + n + (p ? " — " + p : "") + (v ? "  [quer vender mais]" : "");
+  }).filter(Boolean);
+  L.push("", "— PROCEDIMENTOS —");
+  L.push(procs.length ? procs.join("\n") : "(não preenchido)");
+
+  L.push("", "— OPERAÇÃO E PREFERÊNCIAS —");
+  document.querySelectorAll("[data-t]").forEach(el => {
+    const v = el.value.trim();
+    if (v) L.push(el.dataset.t + ": " + v);
+  });
+
+  const r = document.querySelector("input[name=reels]:checked");
+  if (r) L.push("Nos Reels prefere: " + r.dataset.r);
+
+  return L.join("\n");
+}
+
+const status = document.getElementById("status");
+const preview = document.getElementById("preview");
+
+document.getElementById("wa").addEventListener("click", () => {
+  const txt = montar();
+  preview.textContent = txt;
+  preview.classList.add("on");
+  if (/D/.test(MEU_WHATSAPP)) {
+    status.textContent = "Número de destino ainda não configurado neste formulário. Use “Copiar respostas” e cole na conversa.";
+    return;
+  }
+  status.textContent = "Abrindo o WhatsApp…";
+  window.open("https://wa.me/" + MEU_WHATSAPP + "?text=" + encodeURIComponent(txt), "_blank");
+});
+
+document.getElementById("copy").addEventListener("click", async () => {
+  const txt = montar();
+  preview.textContent = txt;
+  preview.classList.add("on");
+  try {
+    await navigator.clipboard.writeText(txt);
+    status.textContent = "Respostas copiadas. Cole na conversa do WhatsApp.";
+  } catch {
+    status.textContent = "Não deu para copiar automaticamente. Selecione o texto abaixo e copie à mão.";
+  }
+});
+</script>
+</body>
+</html>
